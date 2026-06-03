@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoVision - Interactive Algorithm Learning Platform</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="dark-mode">
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <span>Dark Mode</span>
+    </div>
+
+    <div class="auth-container">
+        <div class="bg-animation">
+            <div class="gradient-bg"></div>
+            <div class="floating-elements">
+                <i class="fas fa-code-branch floating-icon icon-1"></i>
+                <i class="fas fa-sort-amount-down floating-icon icon-2"></i>
+                <i class="fas fa-project-diagram floating-icon icon-3"></i>
+                <i class="fas fa-search floating-icon icon-4"></i>
+                <i class="fas fa-chart-bar floating-icon icon-5"></i>
+                <i class="fas fa-brain floating-icon icon-6"></i>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h1><span>Algo</span>Vision</h1>
+                <p class="subtitle">Interactive Algorithm Learning Platform</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="tab-btn active" id="loginTabBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <button type="button" class="tab-btn" id="signupTabBtn">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required style="width: 100%; padding-right: 45px;">
+                        <i class="fas fa-eye" id="toggleLoginPassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #8f9bb3; font-size: 1.1rem;"></i>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <div class="demo-credentials">
+                    <p><i class="fas fa-info-circle"></i> Click for demo credentials</p>
+                </div>
+            </form>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" required minlength="6" style="width: 100%; padding-right: 45px;">
+                        <i class="fas fa-eye" id="toggleSignupPassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #8f9bb3; font-size: 1.1rem;"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Confirm Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="signupConfirm" placeholder="Confirm your password" required minlength="6" style="width: 100%; padding-right: 45px;">
+                        <i class="fas fa-eye" id="toggleSignupConfirm" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #8f9bb3; font-size: 1.1rem;"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Role</label>
+                    <select id="signupRole" required>
+                        <option value="student">🎓 Student</option>
+                        <option value="teacher">👨‍🏫 Teacher</option>
+                        <option value="researcher">🔬 Researcher</option>
+                    </select>
+                </div>
+                <div class="terms">
+                    <label class="checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        I agree to the <a href="#">Terms & Conditions</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div class="auth-features">
+                <div class="feature-item"><i class="fas fa-chart-bar"></i><span>11+ Sorting</span></div>
+                <div class="feature-item"><i class="fas fa-search"></i><span>5+ Searching</span></div>
+                <div class="feature-item"><i class="fas fa-project-diagram"></i><span>7+ Graph</span></div>
+                <div class="feature-item"><i class="fas fa-clock"></i><span>Real-time</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

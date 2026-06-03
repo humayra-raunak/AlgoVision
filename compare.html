@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoVision - Compare Algorithms</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Dark Theme (Default) */
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #131829;
+            --bg-card: rgba(20, 28, 50, 0.85);
+            --bg-input: #0d1225;
+            --text-primary: #e8ecff;
+            --text-secondary: #b0bdd4;
+            --text-muted: #7a87a5;
+            --border-color: #26304a;
+            --accent-primary: #4a8af4;
+            --success: #20c997;
+            --warning: #ffc107;
+            --danger: #ff4757;
+            --gradient-accent: linear-gradient(135deg, #3a7bd5, #6ea8fe);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Light Theme */
+        body.light-mode {
+            --bg-primary: #f0f4ff;
+            --bg-secondary: #e8ecf8;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-input: #ffffff;
+            --text-primary: #1a1f33;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #dce3f0;
+            --accent-primary: #2563eb;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --gradient-accent: linear-gradient(135deg, #2563eb, #3b82f6);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            background: linear-gradient(160deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .logo {
+            background: var(--gradient-accent);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logo:hover { transform: scale(1.05); }
+        .logo i { font-size: 1.5rem; color: white; }
+        h1 { font-size: 1.5rem; font-weight: 400; }
+        h1 span { font-weight: 700; color: var(--accent-primary); }
+        
+        /* Theme Toggle */
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        .theme-toggle-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: var(--gradient-accent); color: white; }
+        .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: white; }
+        .btn-secondary { background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); }
+        .btn:hover { transform: translateY(-2px); opacity: 0.9; box-shadow: var(--shadow-md); }
+        
+        /* Control Panel */
+        .control-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+        }
+        .row { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .input-group select, .input-group input {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            outline: none;
+            min-width: 170px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .input-group select:focus, .input-group input:focus { border-color: var(--accent-primary); }
+        
+        /* Compare Container */
+        .compare-container { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px; }
+        .compare-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+        }
+        .compare-panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .compare-panel h3 {
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Viz Toggle */
+        .viz-toggle { display: flex; gap: 10px; margin-bottom: 15px; justify-content: flex-end; }
+        .viz-btn {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        .viz-btn i { margin-right: 5px; }
+        .viz-btn.active {
+            background: var(--gradient-accent);
+            color: white;
+            border-color: transparent;
+        }
+        .viz-btn:hover { transform: translateY(-2px); }
+        
+        /* Chart & Graph */
+        .chart-container, .graph-container, .tree-container {
+            width: 100%;
+            height: 220px;
+            margin-top: 15px;
+            background: var(--bg-input);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-input);
+            border-radius: 10px;
+        }
+        
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .comparison-table th {
+            background: var(--bg-input);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+        .comparison-table tr:hover td { background: rgba(74, 138, 244, 0.05); }
+        
+        /* Badges */
+        .winner-badge {
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .winner-badge.tie { background: #6c757d; }
+        .winner-badge.final { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        
+        /* Final Winner */
+        .final-winner {
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(32,201,151,0.1), rgba(245,158,11,0.1));
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .final-winner h4 { color: var(--success); margin-bottom: 10px; font-size: 1.1rem; }
+        .final-winner .winner-name { font-size: 1.5rem; font-weight: 700; color: #f59e0b; }
+        .winner-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .winner-stat {
+            background: var(--bg-card);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+        .complexity-info {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            text-align: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Rank List */
+        .rank-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .rank-item:hover { transform: translateX(5px); background: var(--bg-input); }
+        .rank-number {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        .rank-name { flex: 1; font-weight: 500; }
+        .rank-score { color: var(--success); font-weight: bold; }
+        
+        @media (max-width: 768px) {
+            .compare-container { grid-template-columns: 1fr; }
+            .row { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo" onclick="window.location.href='dashboard.html'"><i class="fas fa-code-branch"></i></div>
+            <h1><span>AlgoVision</span> · Compare Algorithms</h1>
+            <div style="display: flex; gap: 12px;">
+                <button class="theme-toggle-btn" id="themeToggleBtn"><i class="fas fa-moon"></i> <span>Dark Mode</span></button>
+                <button class="btn btn-primary" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="row">
+                <div class="input-group">
+                    <label><i class="fas fa-code"></i> Algorithm 1</label>
+                    <select id="algo1">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge" selected>Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-code"></i> Algorithm 2</label>
+                    <select id="algo2">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick" selected>Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-sliders-h"></i> Input Size</label>
+                    <input type="number" id="inputSize" value="500" min="100" max="5000" step="100">
+                </div>
+                <button class="btn btn-primary" id="compareBtn"><i class="fas fa-play"></i> Compare</button>
+                <button class="btn btn-success" id="compareAllBtn"><i class="fas fa-chart-line"></i> Compare All</button>
+            </div>
+        </div>
+
+        <div class="compare-container">
+            <div class="compare-panel">
+                <h3 id="algo1Name"><i class="fas fa-chart-line"></i> Merge Sort</h3>
+                <div class="viz-toggle" id="vizToggle1">
+                    <button class="viz-btn active" data-viz="chart1"><i class="fas fa-chart-bar"></i> Chart</button>
+                    <button class="viz-btn" data-viz="graph1"><i class="fas fa-chart-line"></i> Graph</button>
+                    <button class="viz-btn" data-viz="tree1"><i class="fas fa-tree"></i> Tree</button>
+                </div>
+                <div id="vizContainer1"></div>
+            </div>
+            <div class="compare-panel">
+                <h3 id="algo2Name"><i class="fas fa-chart-line"></i> Quick Sort</h3>
+                <div class="viz-toggle" id="vizToggle2">
+                    <button class="viz-btn active" data-viz="chart2"><i class="fas fa-chart-bar"></i> Chart</button>
+                    <button class="viz-btn" data-viz="graph2"><i class="fas fa-chart-line"></i> Graph</button>
+                    <button class="viz-btn" data-viz="tree2"><i class="fas fa-tree"></i> Tree</button>
+                </div>
+                <div id="vizContainer2"></div>
+            </div>
+        </div>
+
+        <div style="background: var(--bg-card); border-radius: 20px; padding: 25px; margin-top: 25px; border: 1px solid var(--border-color); box-shadow: var(--card-shadow);">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-chart-bar"></i> Comparison Results</h3>
+            <table class="comparison-table">
+                <thead><tr><th>Metric</th><th id="h1">Merge Sort</th><th id="h2">Quick Sort</th><th>Winner</th></tr></thead>
+                <tbody id="compBody"><tr><td colspan="4" style="text-align:center; padding: 40px;">✨ Click "Compare" to see results ✨</td> </tr> </tbody>
+            </table>
+            <div id="finalWinner" style="display:none;"></div>
+            <div id="multiCompare" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const savedTheme = localStorage.getItem('algoVision_theme') || 'dark';
+        document.body.className = savedTheme === 'dark' ? 'dark-mode' : 'light-mode';
+        themeToggleBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i> <span>Light Mode</span>' : '<i class="fas fa-moon"></i> <span>Dark Mode</span>';
+        
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.classList.remove(isDark ? 'dark-mode' : 'light-mode');
+            document.body.classList.add(isDark ? 'light-mode' : 'dark-mode');
+            localStorage.setItem('algoVision_theme', isDark ? 'light' : 'dark');
+            themeToggleBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i> <span>Dark Mode</span>' : '<i class="fas fa-sun"></i> <span>Light Mode</span>';
+        });
+        
+        // Complexity Data with Best and Worst Case values
+        const complexityData = {
+            'bubble': { time: 'O(n²)', space: 'O(1)', best: 'O(n)', worst: 'O(n²)' },
+            'selection': { time: 'O(n²)', space: 'O(1)', best: 'O(n²)', worst: 'O(n²)' },
+            'insertion': { time: 'O(n²)', space: 'O(1)', best: 'O(n)', worst: 'O(n²)' },
+            'merge': { time: 'O(n log n)', space: 'O(n)', best: 'O(n log n)', worst: 'O(n log n)' },
+            'quick': { time: 'O(n log n)', space: 'O(log n)', best: 'O(n log n)', worst: 'O(n²)' },
+            'heap': { time: 'O(n log n)', space: 'O(1)', best: 'O(n log n)', worst: 'O(n log n)' }
+        };
+        
+        let currentArray1 = [], currentArray2 = [], currentViz1 = 'chart', currentViz2 = 'chart';
+        
+        function getComplexity(algo) { return complexityData[algo] || { time: 'O(n)', space: 'O(1)', best: 'O(n)', worst: 'O(n)' }; }
+        
+        function getComplexityRank(comp) {
+            if (comp === 'O(1)') return 1;
+            if (comp === 'O(log n)') return 2;
+            if (comp === 'O(n)') return 3;
+            if (comp === 'O(n log n)') return 4;
+            if (comp === 'O(n²)') return 5;
+            return 4;
+        }
+        
+        function getWinner(v1, v2, n1, n2, lowerBetter = true) {
+            if (lowerBetter) { if (v1 < v2) return n1; if (v2 < v1) return n2; }
+            else { if (v1 > v2) return n1; if (v2 > v1) return n2; }
+            return 'Tie';
+        }
+        
+        // Get winner for Best Case (lower is better)
+        function getBestCaseWinner(best1, best2, name1, name2) {
+            const val1 = getComplexityRank(best1);
+            const val2 = getComplexityRank(best2);
+            if (val1 < val2) return name1;
+            if (val2 < val1) return name2;
+            return 'Tie';
+        }
+        
+        // Get winner for Worst Case (lower is better)
+        function getWorstCaseWinner(worst1, worst2, name1, name2) {
+            const val1 = getComplexityRank(worst1);
+            const val2 = getComplexityRank(worst2);
+            if (val1 < val2) return name1;
+            if (val2 < val1) return name2;
+            return 'Tie';
+        }
+        
+        function drawChart(containerId, array, color) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = `<canvas id="${containerId}Canvas" style="width:100%; height:200px;"></canvas>`;
+            const canvas = document.getElementById(`${containerId}Canvas`);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const width = canvas.parentElement.clientWidth - 20;
+            const height = 180;
+            canvas.width = width;
+            canvas.height = height;
+            ctx.clearRect(0, 0, width, height);
+            if (!array || array.length === 0) { ctx.fillStyle = '#888'; ctx.fillText('No data', width/2-30, height/2); return; }
+            const maxVal = Math.max(...array);
+            const sample = array.slice(0, 40);
+            const barWidth = (width / sample.length) - 2;
+            for (let i = 0; i < sample.length; i++) {
+                const barHeight = (sample[i] / maxVal) * (height - 40);
+                const x = i * (barWidth + 2);
+                const y = height - barHeight - 20;
+                const gradient = ctx.createLinearGradient(x, y, x, height-20);
+                gradient.addColorStop(0, color);
+                gradient.addColorStop(1, color + 'cc');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x, y, barWidth, barHeight);
+                ctx.fillStyle = '#aaa';
+                ctx.font = '9px Arial';
+                ctx.fillText(sample[i], x + barWidth/2 - 5, y - 3);
+            }
+        }
+        
+        function drawGraph(containerId, array, color) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = `<canvas id="${containerId}Graph" style="width:100%; height:200px;"></canvas>`;
+            const canvas = document.getElementById(`${containerId}Graph`);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const width = canvas.parentElement.clientWidth - 20;
+            const height = 180;
+            canvas.width = width;
+            canvas.height = height;
+            ctx.clearRect(0, 0, width, height);
+            if (!array || array.length < 2) { ctx.fillStyle = '#888'; ctx.fillText('No data', width/2-30, height/2); return; }
+            const maxVal = Math.max(...array);
+            const sample = array.slice(0, 60);
+            const stepX = width / (sample.length - 1);
+            ctx.beginPath();
+            ctx.moveTo(0, height - 20 - (sample[0] / maxVal) * (height - 40));
+            for (let i = 1; i < sample.length; i++) {
+                const x = i * stepX;
+                const y = height - 20 - (sample[i] / maxVal) * (height - 40);
+                ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            for (let i = 0; i < sample.length; i++) {
+                const x = i * stepX;
+                const y = height - 20 - (sample[i] / maxVal) * (height - 40);
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2*Math.PI);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.font = '9px Arial';
+                ctx.fillText(sample[i], x-5, y-8);
+            }
+        }
+        
+        function drawTree(containerId, array, color) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (!array || array.length === 0) { container.innerHTML = '<div style="text-align:center; padding:80px;">No data</div>'; return; }
+            let html = `<div style="text-align:center; padding:10px;"><div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:20px;">`;
+            const levels = Math.ceil(Math.log2(array.length + 1));
+            let idx = 0;
+            for (let l = 0; l < levels; l++) {
+                const nodesInLevel = Math.pow(2, l);
+                html += `<div style="width:100%; text-align:center; margin:10px 0; display:flex; justify-content:center; gap:30px; flex-wrap:wrap;">`;
+                for (let i = 0; i < nodesInLevel && idx < array.length; i++) {
+                    html += `<div style="text-align:center;"><div style="background: linear-gradient(135deg, ${color}, ${color}cc); color:white; padding:8px 16px; border-radius:12px; font-weight:bold; box-shadow:0 2px 8px rgba(0,0,0,0.2);">${array[idx]}</div><div style="font-size:10px; color:#888; margin-top:4px;">idx ${idx}</div></div>`;
+                    idx++;
+                }
+                html += `</div>`;
+            }
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+        
+        function renderViz(containerId, array, mode, color) {
+            if (mode === 'chart') drawChart(containerId, array, color);
+            else if (mode === 'graph') drawGraph(containerId, array, color);
+            else drawTree(containerId, array, color);
+        }
+        
+        function setupToggle(panelNum, containerId, array, color) {
+            const btns = document.querySelectorAll(`#vizToggle${panelNum} .viz-btn`);
+            btns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    btns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const mode = this.dataset.viz === `chart${panelNum}` ? 'chart' : (this.dataset.viz === `graph${panelNum}` ? 'graph' : 'tree');
+                    if (panelNum === '1') currentViz1 = mode;
+                    else currentViz2 = mode;
+                    renderViz(containerId, array, mode, color);
+                });
+            });
+        }
+        
+        function simulateSort(algo, arr) {
+            const start = performance.now();
+            const sorted = [...arr].sort((a,b)=>a-b);
+            const time = (performance.now() - start).toFixed(2);
+            let steps = 0;
+            const n = arr.length;
+            switch(algo) {
+                case 'bubble': steps = n * n; break;
+                case 'selection': steps = n * n / 2; break;
+                case 'insertion': steps = n * n / 4; break;
+                case 'merge': steps = n * Math.log2(n) * 2; break;
+                case 'quick': steps = n * Math.log2(n) * 1.5; break;
+                case 'heap': steps = n * Math.log2(n) * 2; break;
+                default: steps = n * Math.log2(n);
+            }
+            return { time: parseFloat(time), steps: Math.round(steps), finalArray: sorted };
+        }
+        
+        document.getElementById('compareBtn').addEventListener('click', function() {
+            const algo1Val = document.getElementById('algo1').value, algo2Val = document.getElementById('algo2').value;
+            const algo1Name = document.getElementById('algo1').options[document.getElementById('algo1').selectedIndex].text;
+            const algo2Name = document.getElementById('algo2').options[document.getElementById('algo2').selectedIndex].text;
+            const size = parseInt(document.getElementById('inputSize').value) || 500;
+            
+            document.getElementById('algo1Name').innerHTML = '<i class="fas fa-chart-line"></i> ' + algo1Name;
+            document.getElementById('algo2Name').innerHTML = '<i class="fas fa-chart-line"></i> ' + algo2Name;
+            document.getElementById('h1').innerHTML = algo1Name;
+            document.getElementById('h2').innerHTML = algo2Name;
+            
+            const arr = Array.from({length: size}, () => Math.floor(Math.random() * 10000));
+            const result1 = simulateSort(algo1Val, arr.slice());
+            const result2 = simulateSort(algo2Val, arr.slice());
+            currentArray1 = result1.finalArray;
+            currentArray2 = result2.finalArray;
+            
+            const comp1 = getComplexity(algo1Val), comp2 = getComplexity(algo2Val);
+            
+            // Calculate all winners
+            const timeWinner = getWinner(result1.time, result2.time, algo1Name, algo2Name, true);
+            const stepsWinner = getWinner(result1.steps, result2.steps, algo1Name, algo2Name, true);
+            const timeCompWinner = getWinner(getComplexityRank(comp1.time), getComplexityRank(comp2.time), algo1Name, algo2Name, true);
+            const spaceCompWinner = getWinner(getComplexityRank(comp1.space), getComplexityRank(comp2.space), algo1Name, algo2Name, true);
+            const bestCaseWinner = getBestCaseWinner(comp1.best, comp2.best, algo1Name, algo2Name);
+            const worstCaseWinner = getWorstCaseWinner(comp1.worst, comp2.worst, algo1Name, algo2Name);
+            
+            // Calculate points for final winner (include all 6 metrics)
+            let p1=0,p2=0;
+            if(timeWinner!=='Tie') timeWinner===algo1Name?p1++:p2++;
+            if(stepsWinner!=='Tie') stepsWinner===algo1Name?p1++:p2++;
+            if(timeCompWinner!=='Tie') timeCompWinner===algo1Name?p1++:p2++;
+            if(spaceCompWinner!=='Tie') spaceCompWinner===algo1Name?p1++:p2++;
+            if(bestCaseWinner!=='Tie') bestCaseWinner===algo1Name?p1++:p2++;
+            if(worstCaseWinner!=='Tie') worstCaseWinner===algo1Name?p1++:p2++;
+            
+            const finalWinner = p1>p2 ? algo1Name : (p2>p1 ? algo2Name : 'Tie');
+            
+            document.getElementById('compBody').innerHTML = `
+                <tr>
+                    <td><strong>⏱️ Execution Time</strong></td>
+                    <td>${result1.time} ms</td><td>${result2.time} ms</td>
+                    <td>${timeWinner!=='Tie'?'<span class="winner-badge">🏆 '+timeWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr>
+                    <td><strong>🔢 Total Steps</strong></td>
+                    <td>${result1.steps.toLocaleString()} </td><td>${result2.steps.toLocaleString()}</td>
+                    <td>${stepsWinner!=='Tie'?'<span class="winner-badge">🏆 '+stepsWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr>
+                    <td><strong>⏱️ Time Complexity</strong></td>
+                    <td>${comp1.time}</td><td>${comp2.time}</td>
+                    <td>${timeCompWinner!=='Tie'?'<span class="winner-badge">🏆 '+timeCompWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr style="background:rgba(32,201,151,0.05);">
+                    <td><strong>💾 Space Complexity</strong></td>
+                    <td>${comp1.space}</td><td>${comp2.space}</td>
+                    <td>${spaceCompWinner!=='Tie'?'<span class="winner-badge">🏆 '+spaceCompWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr style="background:rgba(255,193,7,0.05);">
+                    <td><strong>✅ Best Case</strong></td>
+                    <td>${comp1.best}</td><td>${comp2.best}</td>
+                    <td>${bestCaseWinner!=='Tie'?'<span class="winner-badge">🏆 '+bestCaseWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr style="background:rgba(255,71,87,0.05);">
+                    <td><strong>❌ Worst Case</strong></td>
+                    <td>${comp1.worst}</td><td>${comp2.worst}</td>
+                    <td>${worstCaseWinner!=='Tie'?'<span class="winner-badge">🏆 '+worstCaseWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+                <tr style="background:linear-gradient(135deg, rgba(32,201,151,0.1), rgba(245,158,11,0.1)); border-top:2px solid var(--accent-primary);">
+                    <td><strong>🏆 OVERALL WINNER</strong></td>
+                    <td colspan="2" style="text-align:center;">Score: ${algo1Name} (${p1}) - ${algo2Name} (${p2})</td>
+                    <td>${finalWinner!=='Tie'?'<span class="winner-badge final">🏆 '+finalWinner+'</span>':'<span class="winner-badge tie">🤝 Tie</span>'} </tr>
+            `;
+            
+            const finalDiv = document.getElementById('finalWinner');
+            finalDiv.style.display = 'block';
+            finalDiv.innerHTML = `
+                <h4><i class="fas fa-trophy"></i> FINAL WINNER</h4>
+                <div class="winner-name">${finalWinner === 'Tie' ? '🤝 IT\'S A TIE! 🤝' : '🏆 ' + finalWinner + ' 🏆'}</div>
+                <div class="winner-stats">
+                    <div class="winner-stat">⏱️ Time: ${timeWinner !== 'Tie' ? timeWinner : 'Tie'}</div>
+                    <div class="winner-stat">🔢 Steps: ${stepsWinner !== 'Tie' ? stepsWinner : 'Tie'}</div>
+                    <div class="winner-stat">📊 Time Comp: ${timeCompWinner !== 'Tie' ? timeCompWinner : 'Tie'}</div>
+                    <div class="winner-stat">💾 Space Comp: ${spaceCompWinner !== 'Tie' ? spaceCompWinner : 'Tie'}</div>
+                    <div class="winner-stat">✅ Best Case: ${bestCaseWinner !== 'Tie' ? bestCaseWinner : 'Tie'}</div>
+                    <div class="winner-stat">❌ Worst Case: ${worstCaseWinner !== 'Tie' ? worstCaseWinner : 'Tie'}</div>
+                </div>
+                <p style="margin-top:8px;">🎯 Final Score (6 Metrics): ${algo1Name} (${p1}) - ${algo2Name} (${p2})</p>
+            `;
+            
+            document.getElementById('multiCompare').style.display = 'none';
+            renderViz('vizContainer1', currentArray1, currentViz1, '#4a8af4');
+            renderViz('vizContainer2', currentArray2, currentViz2, '#20c997');
+            setupToggle('1', 'vizContainer1', currentArray1, '#4a8af4');
+            setupToggle('2', 'vizContainer2', currentArray2, '#20c997');
+            
+            const i1 = document.getElementById('vizContainer1'), i2 = document.getElementById('vizContainer2');
+            if(i1 && !i1.querySelector('.complexity-info')) i1.innerHTML += `<div class="complexity-info"><i class="fas fa-chart-line"></i> Time: ${comp1.time} | 💾 Space: ${comp1.space} | ✅ Best: ${comp1.best} | ❌ Worst: ${comp1.worst}</div>`;
+            if(i2 && !i2.querySelector('.complexity-info')) i2.innerHTML += `<div class="complexity-info"><i class="fas fa-chart-line"></i> Time: ${comp2.time} | 💾 Space: ${comp2.space} | ✅ Best: ${comp2.best} | ❌ Worst: ${comp2.worst}</div>`;
+        });
+        
+        document.getElementById('compareAllBtn').addEventListener('click', function() {
+            const algos = [
+                {value:'bubble', name:'Bubble Sort'}, {value:'selection', name:'Selection Sort'},
+                {value:'insertion', name:'Insertion Sort'}, {value:'merge', name:'Merge Sort'},
+                {value:'quick', name:'Quick Sort'}, {value:'heap', name:'Heap Sort'}
+            ];
+            const size = parseInt(document.getElementById('inputSize').value) || 500;
+            const arr = Array.from({length:size}, () => Math.floor(Math.random() * 10000));
+            const results = [];
+            for(let a of algos) {
+                const res = simulateSort(a.value, arr.slice());
+                const comp = getComplexity(a.value);
+                results.push({ name: a.name, time: res.time, timeComp: comp.time, spaceComp: comp.space, best: comp.best, worst: comp.worst });
+            }
+            results.sort((a,b)=>a.time-b.time);
+            let html = '<div class="final-winner"><h4><i class="fas fa-chart-line"></i> All Algorithms Ranking</h4>';
+            results.forEach((r,i) => {
+                const medal = i===0 ? '🥇' : (i===1 ? '🥈' : (i===2 ? '🥉' : `${i+1}`));
+                html += `<div class="rank-item"><div class="rank-number">${medal}</div><div class="rank-name">${r.name}</div><div class="rank-score">${r.time}ms</div><div style="font-size:0.7rem; color:#888;">${r.timeComp}</div></div>`;
+            });
+            html += `<p style="margin-top:15px;"><strong>🏆 Best Algorithm:</strong> ${results[0].name} (${results[0].time}ms)</p>`;
+            html += `<p><strong>📊 Time Complexity:</strong> ${results[0].timeComp} | <strong>💾 Space Complexity:</strong> ${results[0].spaceComp}</p>`;
+            html += `<p><strong>✅ Best Case:</strong> ${results[0].best} | <strong>❌ Worst Case:</strong> ${results[0].worst}</p></div>`;
+            document.getElementById('multiCompare').innerHTML = html;
+            document.getElementById('multiCompare').style.display = 'block';
+            document.getElementById('finalWinner').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

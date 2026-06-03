@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head><title>Logo Maker</title></head>
+<body style="text-align:center; padding:50px; background:#1a1f33; color:white; font-family:Arial;">
+    <h2>AlgoVision Logo Generator</h2>
+    <canvas id="c1" width="128" height="128" style="border:2px solid #3a7bd5; border-radius:20px;"></canvas>
+    <br><br>
+    <button onclick="download('logo.png', 'c1')" style="background:#3a7bd5; color:white; padding:15px 30px; border:none; border-radius:10px; cursor:pointer; font-size:16px;">Download logo.png</button>
+    
+    <br><br>
+    <canvas id="c2" width="32" height="32" style="border:2px solid #3a7bd5; border-radius:8px;"></canvas>
+    <br><br>
+    <button onclick="download('favicon.ico', 'c2')" style="background:#3a7bd5; color:white; padding:15px 30px; border:none; border-radius:10px; cursor:pointer; font-size:16px;">Download favicon.ico</button>
+
+    <script>
+        function drawLogo(canvasId, text, fontSize) {
+            var c = document.getElementById(canvasId);
+            var ctx = c.getContext('2d');
+            var grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+            grad.addColorStop(0, '#3a7bd5');
+            grad.addColorStop(1, '#6ea8fe');
+            
+            ctx.beginPath();
+            var r = c.width * 0.2;
+            ctx.moveTo(r, 0);
+            ctx.lineTo(c.width - r, 0);
+            ctx.quadraticCurveTo(c.width, 0, c.width, r);
+            ctx.lineTo(c.width, c.height - r);
+            ctx.quadraticCurveTo(c.width, c.height, c.width - r, c.height);
+            ctx.lineTo(r, c.height);
+            ctx.quadraticCurveTo(0, c.height, 0, c.height - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold ' + fontSize + ' Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, c.width/2, c.height/2);
+        }
+        
+        drawLogo('c1', 'AV', '56px');
+        drawLogo('c2', 'AV', '18px');
+        
+        function download(filename, canvasId) {
+            var link = document.createElement('a');
+            link.download = filename;
+            link.href = document.getElementById(canvasId).toDataURL('image/png');
+            link.click();
+            alert('Saved as ' + filename + '! Move to assets/ folder');
+        }
+    </script>
+</body>
+</html>

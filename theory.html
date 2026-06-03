@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoVision - Theory</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .theory-container { max-width: 1200px; margin: 20px auto; }
+        .theory-nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .theory-btn { 
+            padding: 10px 15px; 
+            border: 1px solid var(--border-color); 
+            background: var(--bg-card); 
+            color: var(--text-primary); 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .theory-btn.active { 
+            background: var(--accent-primary); 
+            color: white; 
+            border-color: var(--accent-primary); 
+        }
+        .theory-btn:hover { 
+            background: var(--accent-primary); 
+            color: white; 
+        }
+        .theory-content { 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            border-radius: 16px; 
+            padding: 30px; 
+            display: none;
+        }
+        .theory-content.active { display: block; }
+        .algo-card { 
+            background: var(--bg-input); 
+            border-left: 4px solid var(--accent-primary); 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px;
+        }
+        .algo-title { 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            color: var(--accent-primary); 
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .algo-description { 
+            color: var(--text-secondary); 
+            margin: 10px 0; 
+            line-height: 1.6;
+        }
+        .complexity-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 15px; 
+            margin: 15px 0;
+        }
+        .complexity-box { 
+            background: var(--bg-card); 
+            padding: 15px; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .complexity-label { 
+            font-size: 0.85rem; 
+            color: var(--text-secondary); 
+            font-weight: bold; 
+        }
+        .complexity-value { 
+            font-size: 1.2rem; 
+            color: var(--accent-primary); 
+            font-weight: bold; 
+            margin-top: 5px;
+        }
+        .conditions { 
+            background: rgba(74, 138, 244, 0.1); 
+            border-left: 3px solid #4a8af4; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 15px 0;
+        }
+        .conditions-title { 
+            font-weight: bold; 
+            color: #4a8af4; 
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .conditions-list { 
+            list-style: none; 
+            padding: 0;
+        }
+        .conditions-list li { 
+            padding: 8px 0; 
+            color: var(--text-secondary); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .conditions-list li:last-child { 
+            border-bottom: none; 
+        }
+        .conditions-list li:before { 
+            content: "✓ "; 
+            color: #20c997; 
+            font-weight: bold; 
+            margin-right: 8px;
+        }
+        .properties { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+            gap: 10px; 
+            margin: 15px 0;
+        }
+        .property-badge { 
+            background: var(--bg-card); 
+            padding: 10px; 
+            border-radius: 6px; 
+            text-align: center; 
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+        }
+        .property-badge.yes { 
+            border-color: #20c997; 
+            color: #20c997; 
+        }
+        .property-badge.no { 
+            border-color: #ff4757; 
+            color: #ff4757; 
+        }
+        .tab-icon { margin-right: 8px; }
+        @media (max-width: 768px) {
+            .theory-content { padding: 15px; }
+            .algo-card { padding: 15px; }
+            .complexity-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+<div class="container">
+    <div class="header">
+        <div class="logo" onclick="window.location.href='dashboard.html'" style="cursor:pointer;"><i class="fas fa-code-branch"></i></div>
+        <h1><span>AlgoVision</span> · Theory</h1>
+        <div style="flex:1"></div>
+        <button class="btn btn-primary" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i> Back</button>
+    </div>
+
+    <div class="theory-container">
+        <!-- Navigation Tabs -->
+        <div class="theory-nav">
+            <button class="theory-btn active" data-category="sorting"><i class="fas fa-sort tab-icon"></i>Sorting</button>
+            <button class="theory-btn" data-category="searching"><i class="fas fa-search tab-icon"></i>Searching</button>
+            <button class="theory-btn" data-category="graph"><i class="fas fa-project-diagram tab-icon"></i>Graph</button>
+        </div>
+
+        <!-- SORTING ALGORITHMS -->
+        <div class="theory-content active" id="sorting">
+            <!-- BUBBLE SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-sort-amount-up"></i>Bubble Sort</div>
+                <p class="algo-description">Simple comparison-based sort that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Small datasets (less than 50 elements)</li>
+                        <li>Nearly sorted arrays (Best case is O(n))</li>
+                        <li>Educational purposes to learn sorting</li>
+                        <li>When simplicity is more important than efficiency</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- SELECTION SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-arrow-up"></i>Selection Sort</div>
+                <p class="algo-description">Divides the list into sorted and unsorted regions, repeatedly selecting the smallest element from the unsorted region.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Small datasets with minimal memory</li>
+                        <li>When write operations are expensive</li>
+                        <li>Simple implementation needed</li>
+                        <li>Consistent O(n²) performance guaranteed</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- INSERTION SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-arrow-right"></i>Insertion Sort</div>
+                <p class="algo-description">Builds the final sorted array one item at a time by inserting each element into its correct position in the sorted portion.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Nearly sorted data (highly adaptive)</li>
+                        <li>Small to medium datasets</li>
+                        <li>Online sorting (real-time data arrival)</li>
+                        <li>Used as part of hybrid algorithms like TimSort</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Adaptive</div>
+                </div>
+            </div>
+
+            <!-- MERGE SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-code-branch"></i>Merge Sort</div>
+                <p class="algo-description">Divide and conquer algorithm that splits the array in half, recursively sorts each half, then merges them back together.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Large datasets requiring guaranteed O(n log n)</li>
+                        <li>External sorting (data too large for memory)</li>
+                        <li>When stability is required</li>
+                        <li>Parallel processing scenarios</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- QUICK SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-flash"></i>Quick Sort</div>
+                <p class="algo-description">Divide and conquer algorithm that picks a pivot element and partitions the array around it, recursively sorting both partitions.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(log n)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>General-purpose sorting for most applications</li>
+                        <li>In-place sorting with good cache locality</li>
+                        <li>Average case better than theoretical Merge Sort</li>
+                        <li>When memory is limited</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- HEAP SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-tree"></i>Heap Sort</div>
+                <p class="algo-description">Comparison-based sorting that uses a binary heap data structure to sort elements by repeatedly extracting the max element.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Guaranteed O(n log n) performance needed</li>
+                        <li>Limited memory with O(1) space requirement</li>
+                        <li>Real-time systems with predictable performance</li>
+                        <li>Priority queue implementation</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- RADIX SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-bars"></i>Radix Sort</div>
+                <p class="algo-description">Non-comparative sorting algorithm that sorts numbers by processing individual digits from least to most significant.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(d(n+k))</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(d(n+k))</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(d(n+k))</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(n+k)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Integer or fixed-length string sorting</li>
+                        <li>When constant factor matters more than asymptotic complexity</li>
+                        <li>Faster than comparison sorts on large datasets</li>
+                        <li>Distributed sorting scenarios</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- COUNTING SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-tally"></i>Counting Sort</div>
+                <p class="algo-description">Non-comparative sorting that counts the frequency of each element and reconstructs the sorted array.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n+k)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n+k)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n+k)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(k)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Small range of integer values (k ≤ n)</li>
+                        <li>When stability is important</li>
+                        <li>Faster than general comparison sorts</li>
+                        <li>As subroutine for Radix Sort</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- COCKTAIL SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-cocktail"></i>Cocktail Sort</div>
+                <p class="algo-description">Bidirectional bubble sort that alternates between forward and backward passes, sorting in both directions.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Slightly better than Bubble Sort in practice</li>
+                        <li>Nearly sorted small datasets</li>
+                        <li>When bidirectional traversal helps</li>
+                        <li>Rarely used in production</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Adaptive</div>
+                </div>
+            </div>
+
+            <!-- SHELL SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-layer-group"></i>Shell Sort</div>
+                <p class="algo-description">Generalization of insertion sort that uses a gap sequence to sort elements at larger intervals, gradually reducing the gap.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n log² n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Medium-sized datasets</li>
+                        <li>Better performance than basic O(n²) sorts</li>
+                        <li>Limited memory availability</li>
+                        <li>Simple yet efficient implementation</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+
+            <!-- COMB SORT -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-minus"></i>Comb Sort</div>
+                <p class="algo-description">Improvement on bubble sort using a gap sequence that shrinks by a factor of 1.3 to eliminate turtles (small values at end).</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(n log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n²)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Better than basic Bubble Sort</li>
+                        <li>Small to medium datasets</li>
+                        <li>Simpler than advanced sorting algorithms</li>
+                        <li>Cache-friendly implementation</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> In-Place</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Adaptive</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCHING ALGORITHMS -->
+        <div class="theory-content" id="searching">
+            <!-- LINEAR SEARCH -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-list"></i>Linear Search</div>
+                <p class="algo-description">Sequentially checks each element until a match is found or the entire list has been searched.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Unsorted data</li>
+                        <li>Small datasets</li>
+                        <li>When binary search is not applicable</li>
+                        <li>Simple implementation required</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Online</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Requires Sorting</div>
+                </div>
+            </div>
+
+            <!-- BINARY SEARCH -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-divide"></i>Binary Search</div>
+                <p class="algo-description">Searches a sorted array by repeatedly dividing the search interval in half, eliminating half of remaining elements each iteration.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Sorted data available</li>
+                        <li>Large datasets (logarithmic advantage)</li>
+                        <li>Fast searching required</li>
+                        <li>Standard choice for most searches</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Requires Sorted Data</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Online</div>
+                </div>
+            </div>
+
+            <!-- JUMP SEARCH -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-arrow-up"></i>Jump Search</div>
+                <p class="algo-description">Searches by jumping ahead by fixed steps and then doing linear search within the block where element exists.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(√n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(√n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Sorted arrays</li>
+                        <li>Binary search not available</li>
+                        <li>Uniform element distribution</li>
+                        <li>Between Linear and Binary Search performance</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Requires Sorted Data</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Online</div>
+                </div>
+            </div>
+
+            <!-- EXPONENTIAL SEARCH -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-chart-line"></i>Exponential Search</div>
+                <p class="algo-description">Finds the range where element exists using exponential jumps, then performs binary search within that range.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(log n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Sorted unbounded arrays</li>
+                        <li>Element near the beginning</li>
+                        <li>Combined search strategies</li>
+                        <li>When array size is unknown</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Unbounded Arrays</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Online</div>
+                </div>
+            </div>
+
+            <!-- TERNARY SEARCH -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-columns"></i>Ternary Search</div>
+                <p class="algo-description">Divides array into three parts for searching instead of two like binary search, reducing search space by 2/3 each iteration.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(log₃ n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(log₃ n)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(1)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Sorted arrays</li>
+                        <li>Similar to Binary Search but slightly different behavior</li>
+                        <li>More comparisons but fewer iterations</li>
+                        <li>Rarely better than Binary Search in practice</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Stable</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Requires Sorted Data</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Online</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAPH ALGORITHMS -->
+        <div class="theory-content" id="graph">
+            <!-- BFS -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-expand"></i>Breadth-First Search (BFS)</div>
+                <p class="algo-description">Traverses a graph level by level, visiting all neighbors of a vertex before moving to the next level using a queue.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(V)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Shortest path in unweighted graphs</li>
+                        <li>Level-order traversal</li>
+                        <li>Connected components finding</li>
+                        <li>Bipartite graph checking</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Visits All Nodes</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Level-Order</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Memory Intensive</div>
+                </div>
+            </div>
+
+            <!-- DFS -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-compress"></i>Depth-First Search (DFS)</div>
+                <p class="algo-description">Traverses a graph by exploring as far as possible along each branch before backtracking using a stack or recursion.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(V+E)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(V)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Topological sorting</li>
+                        <li>Cycle detection</li>
+                        <li>Path finding</li>
+                        <li>Connected components and bridges finding</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Visits All Nodes</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Memory Efficient</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Not Level-Order</div>
+                </div>
+            </div>
+
+            <!-- DIJKSTRA -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-road"></i>Dijkstra's Algorithm</div>
+                <p class="algo-description">Finds shortest paths from source to all vertices in weighted graphs using a priority queue or min-heap.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O((V+E) log V)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O((V+E) log V)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O((V+E) log V)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(V)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Shortest path in weighted graphs</li>
+                        <li>Non-negative weights only</li>
+                        <li>GPS navigation and routing</li>
+                        <li>Network routing protocols</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Greedy Approach</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Optimal Solution</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> No Negative Weights</div>
+                </div>
+            </div>
+
+            <!-- BELLMAN-FORD -->
+            <div class="algo-card">
+                <div class="algo-title"><i class="fas fa-route"></i>Bellman-Ford Algorithm</div>
+                <p class="algo-description">Finds shortest paths from source to all vertices, handling negative edge weights and detecting negative cycles.</p>
+                
+                <div class="complexity-grid">
+                    <div class="complexity-box">
+                        <div class="complexity-label">Average Time</div>
+                        <div class="complexity-value">O(VE)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Best Time</div>
+                        <div class="complexity-value">O(VE)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Worst Time</div>
+                        <div class="complexity-value">O(VE)</div>
+                    </div>
+                    <div class="complexity-box">
+                        <div class="complexity-label">Space</div>
+                        <div class="complexity-value">O(V)</div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <div class="conditions-title"><i class="fas fa-star"></i>When to Use</div>
+                    <ul class="conditions-list">
+                        <li>Graphs with negative edge weights</li>
+                        <li>Negative cycle detection</li>
+                        <li>Slower than Dijkstra (O(VE) vs O((V+E) log V))</li>
+                        <li>Currency exchange arbitrage detection</li>
+                    </ul>
+                </div>
+
+                <div class="properties">
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Handles Negative Weights</div>
+                    <div class="property-badge yes"><i class="fas fa-check"></i> Cycle Detection</div>
+                    <div class="property-badge no"><i class="fas fa-times"></i> Slower than Dijkstra</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/database.js"></script>
+<script src="js/theme.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Check authentication
+    const session = AlgoVisionDB.getSession();
+    if (!session) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // Tab switching
+    const theoryBtns = document.querySelectorAll('.theory-btn');
+    const theoryContents = document.querySelectorAll('.theory-content');
+
+    theoryBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Remove active class from all buttons and contents
+            theoryBtns.forEach(b => b.classList.remove('active'));
+            theoryContents.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked button and corresponding content
+            this.classList.add('active');
+            document.getElementById(category).classList.add('active');
+        });
+    });
+
+    // Back button
+    const backBtn = document.querySelector('.btn-primary');
+    if (backBtn) {
+        backBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+        });
+    }
+});
+</script>
+</body>
+</html>

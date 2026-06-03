@@ -1,0 +1,412 @@
+/**
+ * ============================================================
+ * ALGOVISION DASHBOARD SPECIFIC STYLES
+ * Role-based interface styles
+ * ============================================================
+ */
+
+/* ==================== GRAPH CANVAS ==================== */
+.graph-canvas {
+    width: 100%;
+    height: 380px;
+    background: var(--bg-input);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    display: block;
+}
+
+/* ==================== EXECUTION PANEL ==================== */
+.execution-panel {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.execution-panel h4 {
+    color: var(--success);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-md);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.execution-panel h4 i {
+    font-size: 1.1rem;
+}
+
+.execution-output {
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    color: var(--success);
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: var(--font-sm);
+    line-height: 1.7;
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+}
+
+/* ==================== CODE INPUT ==================== */
+.algorithm-code-input {
+    background: var(--bg-primary) !important;
+    border: 2px solid var(--success) !important;
+    color: #20c997 !important;
+    font-family: 'Courier New', 'Consolas', 'Monaco', monospace !important;
+    line-height: 1.7 !important;
+    tab-size: 2;
+    -moz-tab-size: 2;
+}
+
+body.light-mode .algorithm-code-input {
+    background: #1a1f33 !important;
+    color: #20c997 !important;
+}
+
+.algorithm-code-input:focus {
+    border-color: #20c997 !important;
+    box-shadow: 0 0 0 4px rgba(32, 201, 151, 0.25) !important;
+}
+
+/* ==================== CODE HINT ==================== */
+.code-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--success-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(32, 201, 151, 0.35);
+    color: var(--success);
+    font-size: var(--font-sm);
+    margin-top: 14px;
+    font-weight: 500;
+}
+
+.code-hint i {
+    font-size: 1.1rem;
+    animation: hintPulse 2s ease infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.code-hint strong {
+    color: #20c997;
+    background: rgba(32, 201, 151, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* ==================== RESEARCHER CONTROLS ==================== */
+.researcher-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.researcher-controls .input-group {
+    min-width: 0;
+}
+
+.researcher-controls .input-group label {
+    color: var(--warning);
+    font-weight: 700;
+}
+
+/* ==================== PARAM INPUT ==================== */
+.param-input {
+    background: var(--bg-primary) !important;
+    border: 2px solid var(--warning) !important;
+    color: #f0a500 !important;
+    font-weight: 600 !important;
+}
+
+.param-input:focus {
+    border-color: var(--warning) !important;
+    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.25) !important;
+}
+
+/* ==================== ROLE BADGES ==================== */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.role-student {
+    background: rgba(74, 138, 244, 0.15);
+    color: var(--accent-primary);
+    border: 1px solid rgba(74, 138, 244, 0.3);
+}
+
+.role-teacher {
+    background: rgba(32, 201, 151, 0.15);
+    color: var(--success);
+    border: 1px solid rgba(32, 201, 151, 0.3);
+}
+
+.role-researcher {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--purple);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.role-admin {
+    background: rgba(255, 71, 87, 0.15);
+    color: var(--danger);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+/* ==================== STUDENT INTERFACE ENHANCEMENTS ==================== */
+.student-welcome {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 20px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.student-welcome .welcome-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: welcomeBounce 2s ease infinite;
+}
+
+@keyframes welcomeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.student-welcome h3 {
+    color: var(--text-primary);
+    font-size: var(--font-xl);
+    margin-bottom: 8px;
+}
+
+.student-welcome p {
+    color: var(--text-muted);
+    font-size: var(--font-md);
+}
+
+/* ==================== TEACHER INTERFACE ENHANCEMENTS ==================== */
+.teacher-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.teacher-toolbar .toolbar-icon {
+    font-size: 1.3rem;
+    color: var(--accent-primary);
+}
+
+.teacher-toolbar span {
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+}
+
+/* ==================== RESEARCHER INTERFACE ENHANCEMENTS ==================== */
+.experiment-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.experiment-card .experiment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.experiment-card .experiment-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--font-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.experiment-card .experiment-title i {
+    color: var(--purple);
+}
+
+.experiment-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.metric-box {
+    background: var(--bg-input);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.metric-box:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.metric-box .metric-value {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    color: var(--accent-primary);
+    display: block;
+}
+
+.metric-box .metric-label {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* ==================== COMPARISON TABLE ==================== */
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.comparison-table th {
+    background: var(--bg-input);
+    color: var(--accent-primary);
+    font-weight: 700;
+    font-size: var(--font-xs);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.comparison-table tr:hover td {
+    background: var(--bg-hover);
+}
+
+.winner-badge {
+    display: inline-block;
+    background: var(--gradient-accent);
+    color: white;
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.winner-badge.tie {
+    background: var(--text-muted);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .header, .category-tabs, .control-panel, .footer, .btn, .theme-toggle {
+        display: none !important;
+    }
+    
+    .visualization-container {
+        border: 2px solid #000;
+        box-shadow: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+    .bar {
+        border: 2px solid white;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
